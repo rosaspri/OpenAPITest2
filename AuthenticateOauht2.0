@@ -1,0 +1,50 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "API de Productos Multivende",
+    "version": "1.0.0",
+    "description": "Documentación técnica para integradores."
+  },
+  "servers": [
+    { "url": "https://api.multivende.com/v1" }
+  ],
+  "paths": {
+    "/products": {
+      "get": {
+        "summary": "Obtener lista de productos",
+        "description": "Retorna la lista de productos activos registrados en el sistema.",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "Filtra los productos por categoría.",
+            "schema": { "type": "string" },
+            "example": "electronics"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de productos obtenida con éxito.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "success": {
+                    "summary": "Ejemplo de respuesta exitosa",
+                    "value": {
+                      "count": 2,
+                      "products": [
+                        { "id": 101, "name": "Smartphone X", "price": 799.99 },
+                        { "id": 102, "name": "Laptop Y", "price": 1299.50 }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
